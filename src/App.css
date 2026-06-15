@@ -1,0 +1,376 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* ─── Layout ──────────────────────────────────────────────────────────────── */
+
+.app {
+  width: 100%;
+  padding: 2rem 2.5rem 4rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6366f1, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.4rem;
+}
+
+.header p {
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* Tabs */
+.mode-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.tab-btn {
+  padding: 0.55rem 1.4rem;
+  border-radius: 99px;
+  border: 1px solid #334155;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+
+.tab-btn:hover { color: #cbd5e1; border-color: #475569; }
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Two-column layout */
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.layout-left .card {
+  position: sticky;
+  top: 1.5rem;
+  margin-bottom: 0;
+}
+
+.layout-right { min-width: 0; }
+
+/* Card */
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.card h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 1.25rem;
+}
+
+.chart-header { margin-bottom: 1rem; }
+.chart-header h2 { margin-bottom: 0.2rem; }
+.chart-subtitle { font-size: 0.8rem; color: #475569; }
+
+/* ─── Inputs ──────────────────────────────────────────────────────────────── */
+
+.inputs-card { margin-bottom: 0; }
+
+.inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input-group label {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.input-wrapper:focus-within { border-color: #6366f1; }
+
+.input-prefix, .input-suffix {
+  padding: 0 0.65rem;
+  color: #475569;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+.input-wrapper input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  padding: 0.6rem 0.4rem;
+  min-width: 0;
+}
+
+.input-wrapper input::placeholder { color: #334155; }
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button { opacity: 0.3; }
+
+.field-hint {
+  font-size: 0.75rem;
+  color: #475569;
+  line-height: 1.5;
+  margin-top: 0.1rem;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0.9rem;
+  color: #475569;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid #334155;
+}
+
+/* ─── Results ─────────────────────────────────────────────────────────────── */
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.result-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.result-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.result-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.result-value.highlight {
+  font-size: 1.4rem;
+  background: linear-gradient(135deg, #6366f1, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.result-value.accent { color: #22d3ee; }
+
+/* Scenario cards (objetivo + renta) */
+.scenario-card { position: relative; padding-top: 2.2rem; }
+.scenario-card.featured { border-color: #22d3ee33; background: linear-gradient(135deg, #0c2a33, #1e293b); }
+
+.scenario-badge {
+  position: absolute;
+  top: 0.7rem; left: 1rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #818cf8;
+  background: #1e1b4b;
+  padding: 0.18rem 0.55rem;
+  border-radius: 99px;
+  border: 1px solid #4338ca44;
+}
+
+.scenario-badge.badge-accent { color: #22d3ee; background: #0c2a33; border-color: #22d3ee33; }
+
+.scenario-note { font-size: 0.75rem; color: #475569; margin-top: 0.1rem; }
+.scenario-note.success { color: #34d399; }
+
+/* Renta grid — puede tener 3 o 4 cards */
+.renta-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+.renta-hero { grid-column: span 2; }
+.renta-sub  { font-size: 0.75rem; color: #475569; margin-top: 0.2rem; }
+
+/* ─── Goal banner ─────────────────────────────────────────────────────────── */
+
+.goal-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #1e1b4b, #1e293b);
+  border: 1px solid #4338ca44;
+  border-radius: 14px;
+  flex-wrap: wrap;
+}
+
+.goal-banner-label { font-size: 0.72rem; color: #818cf8; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+.goal-banner-value {
+  font-size: 1.6rem; font-weight: 800;
+  background: linear-gradient(135deg, #818cf8, #22d3ee);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.goal-banner-meta { font-size: 0.85rem; color: #64748b; }
+
+/* ─── Chart ───────────────────────────────────────────────────────────────── */
+
+.chart-card { min-height: 380px; }
+
+.tooltip {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.tooltip-label { color: #94a3b8; font-weight: 600; margin-bottom: 0.2rem; }
+
+/* ─── Table ───────────────────────────────────────────────────────────────── */
+
+.table-wrapper { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+
+thead th {
+  text-align: right;
+  padding: 0.55rem 0.9rem;
+  color: #64748b;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #334155;
+}
+
+thead th:first-child { text-align: left; }
+
+tbody td {
+  text-align: right;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid #1a2540;
+  color: #cbd5e1;
+}
+
+tbody td:first-child { text-align: left; color: #94a3b8; }
+tbody tr:hover { background: #273344; }
+
+.row-base td { background: #1a2540; }
+.row-base td:first-child { color: #e2e8f0; }
+
+.accent  { color: #22d3ee; }
+.success { color: #34d399; }
+.warn    { color: #f87171; }
+
+/* ─── Skeleton shimmer ────────────────────────────────────────────────────── */
+
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+.skeleton {
+  display: block;
+  background: linear-gradient(90deg, #1e293b 25%, #2a3a50 50%, #1e293b 75%);
+  background-size: 1200px 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ─── Empty state ─────────────────────────────────────────────────────────── */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 5rem 2rem;
+  color: #475569;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.empty-icon { font-size: 2.5rem; }
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .results-grid { grid-template-columns: repeat(2, 1fr); }
+  .renta-hero   { grid-column: span 1; }
+}
+
+@media (max-width: 860px) {
+  .app { padding: 1.5rem 1rem 3rem; }
+  .layout { grid-template-columns: 1fr; }
+  .layout-left .card { position: static; }
+  .inputs-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .header h1    { font-size: 1.4rem; }
+  .mode-tabs    { overflow-x: auto; }
+  .results-grid { grid-template-columns: 1fr 1fr; }
+  .goal-banner-value { font-size: 1.2rem; }
+}
